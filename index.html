@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELLE | Luxury Beauty</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090807;
+            color: #f2eadc;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 15px;
+            border-bottom: 1px solid #c9a96e;
+        }
+
+        .logo {
+            color: #d5b477;
+            font-size: 42px;
+            letter-spacing: 12px;
+        }
+
+        .tagline {
+            color: #c9a96e;
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-top: 12px;
+        }
+
+        nav {
+            margin-top: 25px;
+        }
+
+        nav a {
+            color: #e4cfaa;
+            text-decoration: none;
+            margin: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            background: radial-gradient(circle, #382b1b, #090807 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 75px);
+            color: #e4cfaa;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #c4b7a3;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            background: #c9a96e;
+            color: #090807;
+            border: none;
+            padding: 16px 35px;
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: #e4cfaa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #c9a96e;
+        }
+
+        .shop {
+            padding: 75px 25px;
+            text-align: center;
+        }
+
+        .shop h2 {
+            color: #d5b477;
+            font-size: 42px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .shop-intro {
+            color: #c4b7a3;
+            margin-bottom: 40px;
+        }
+
+        .search-box {
+            margin: 25px auto 35px;
+            max-width: 550px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 20px;
+            background: #17130e;
+            border: 1px solid #c9a96e;
+            color: #e4cfaa;
+            font-size: 15px;
+            outline: none;
+            font-family: Georgia, serif;
+        }
+
+        .search-box input::placeholder {
+            color: #a99a83;
+        }
+
+        .search-box input:focus {
+            border-color: #f0d49b;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category {
+            border: 1px solid #c9a96e;
+            padding: 12px 22px;
+            color: #e4cfaa;
+            background: #090807;
+            cursor: pointer;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .category:hover,
+        .category.active {
+            background: #c9a96e;
+            color: #090807;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .product {
+            background: #17130e;
+            border: 1px solid #51412a;
+            padding: 20px;
+        }
+
+
+        .product-image {
+            height: 220px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #090807;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-image::after {
+            content: "AURELLE";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e4c47d;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 8px #000;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+
+        .product h3 {
+            color: #e4cfaa;
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .product p {
+            color: #b8ad9d;
+            margin-bottom: 12px;
+        }
+
+        .product button {
+            background: #c9a96e;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .cart-info {
+            color: #d5b477;
+            margin: 25px 0;
+        }
+
+        #pagination button {
+            background: #c9a96e;
+            border: none;
+            padding: 10px 18px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skin-analysis {
+            padding: 70px 20px;
+            text-align: center;
+            background: #100d09;
+        }
+
+        .skin-analysis h2 {
+            color: #d5b477;
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .skin-analysis>p {
+            color: #c4b7a3;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .skin-card {
+            max-width: 600px;
+            margin: auto;
+            padding: 35px 25px;
+            background: #17130e;
+            border: 1px solid #c9a96e;
+        }
+
+        .skin-card h3 {
+            color: #e4cfaa;
+            margin-bottom: 15px;
+        }
+
+        .skin-card p {
+            color: #c4b7a3;
+            margin-bottom: 20px;
+        }
+
+        .skin-card input {
+            display: block;
+            margin: 20px auto;
+            color: #e4cfaa;
+        }
+
+        #skinPreview img {
+            width: 220px;
+            max-width: 100%;
+            margin: 20px auto;
+            border: 1px solid #c9a96e;
+        }
+
+        #skinResult {
+            margin-top: 25px;
+            color: #e4cfaa;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">AURELLE</div>
+
+        <div class="tagline">
+            WHERE BEAUTY MEETS BRILLIANCE
+        </div>
+
+        <nav>
+            <a href="#">HOME</a>
+            <a href="#shop">SHOP</a>
+            <a href="#skin-analysis">SKIN ANALYSIS</a>
+            <a href="#">HAIR ANALYSIS</a>
+            <a href="#">MEMBERSHIP</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Discover the Art of You</h1>
+
+        <p>
+            Luxury Beauty. Intelligent Care.<br>
+            Your Personal Beauty Destination.
+        </p>
+
+        <button class="btn" onclick="welcomeCustomer()">
+            EXPLORE AURELLE
+        </button>
+    </section>
+    <section class="skin-analysis" id="skin-analysis">
+
+        <h2>AURELLE AI Skin Analysis</h2>
+
+        <p>
+            Discover your skin type and receive personalized
+            skincare recommendations from AURELLE.
+        </p>
+
+        <div class="skin-card">
+
+            <h3>Upload Your Face Photo</h3>
+
+            <p>Upload a clear photo of your face for skin analysis.</p>
+
+            <input type="file" id="skinPhoto" accept="image/*">
+
+            <div id="skinPreview"></div>
+
+            <button class="btn" onclick="analyseSkin()">
+                ANALYSE MY SKIN
+            </button>
+
+            <div id="skinResult"></div>
+
+        </div>
+
+    </section>
+
+
+    <section class="shop" id="shop">
+
+        <h2>Discover Luxury Beauty</h2>
+
+        <p class="shop-intro">
+            Explore the world of AURELLE and
+            exceptional beauty products.
+        </p>
+
+        <div class="categories">
+
+            <button class="category active" onclick="filterProducts('all', this)">
+                All Products
+            </button>
+
+            <button class="category" onclick="filterProducts('Luxury Skincare', this)">
+                Luxury Skincare
+            </button>
+
+            <button class="category" onclick="filterProducts('Designer Makeup', this)">
+                Designer Makeup
+            </button>
+
+            <button class="category" onclick="filterProducts('Premium Haircare', this)">
+                Premium Haircare
+            </button>
+
+            <button class="category" onclick="filterProducts('Luxury Perfumes', this)">
+                Luxury Perfumes
+            </button>
+
+            <button class="category" onclick="filterProducts('Bath & Body', this)">
+                Bath & Body
+            </button>
+
+            <button class="category" onclick="filterProducts('Beauty Tools', this)">
+                Beauty Tools
+            </button>
+
+            <button class="category" onclick="filterProducts('Men\'s Grooming', this)">
+                Men's Grooming
+            </button>
+
+            <button class="category" onclick="filterProducts('AURELLE Collection', this)">
+                AURELLE Collection
+            </button>
+
+        </div>
+
+        <h2>Our Beauty Collection</h2>
+
+        <div class="search-box">
+            <input type="text" id="product-search" placeholder="Search luxury beauty products..."
+                oninput="searchProducts()">
+        </div>
+
+        <p class="cart-info">
+            Shopping Bag: <span id="cart-count">0</span> items
+        </p>
+
+        <div class="products" id="product-list"></div>
+
+        <div id="pagination" style="text-align:center; margin:30px 0;"></div>
+
+    </section>
+
+    <footer>
+        © 2026 AURELLE. All Rights Reserved.
+    </footer>
+
+    <script>
+
+        function welcomeCustomer() {
+            alert("Welcome to AURELLE! Where Beauty Meets Brilliance.");
+        }
+        const skinPhoto = document.getElementById("skinPhoto");
+
+        skinPhoto.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            const preview = document.getElementById("skinPreview");
+
+            preview.innerHTML = "";
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select an image.");
+                return;
+            }
+
+            const image = document.createElement("img");
+
+            image.src = URL.createObjectURL(file);
+
+            preview.appendChild(image);
+
+        });
+
+        // Original sample products
+        const products = [
+            {name: "Luxury Radiance Serum", category: "Luxury Skincare", price: 2499, image: "images/serum.jpg"},
+            {name: "Velvet Luxury Lipstick", category: "Designer Makeup", price: 1899},
+            {name: "Silk Hair Elixir", category: "Premium Haircare", price: 2199},
+            {name: "Royal Signature Perfume", category: "Luxury Perfumes", price: 4999},
+            {name: "Golden Glow Moisturizer", category: "Luxury Skincare", price: 2999},
+            {name: "Royal Matte Foundation", category: "Designer Makeup", price: 3499},
+            {name: "Luxury Repair Hair Mask", category: "Premium Haircare", price: 2799},
+            {name: "Midnight Rose Perfume", category: "Luxury Perfumes", price: 5999},
+            {name: "Royal Rose Body Butter", category: "Bath & Body", price: 2499},
+            {name: "Golden Facial Gua Sha", category: "Beauty Tools", price: 1999},
+            {name: "Executive Grooming Set", category: "Men's Grooming", price: 3999},
+            {name: "AURELLE Signature Collection", category: "AURELLE Collection", price: 6999}
+        ];
+
+        const categorySettings = [
+            {name: "Luxury Skincare", type: "Serum"},
+            {name: "Designer Makeup", type: "Lipstick"},
+            {name: "Premium Haircare", type: "Hair Elixir"},
+            {name: "Luxury Perfumes", type: "Perfume"},
+            {name: "Bath & Body", type: "Body Butter"},
+            {name: "Beauty Tools", type: "Beauty Tool"},
+            {name: "Men's Grooming", type: "Grooming Essential"},
+            {name: "AURELLE Collection", type: "Signature Beauty Product"}
+        ];
+
+        const luxuryWords = [
+            "Royal", "Golden", "Velvet", "Imperial", "Radiant",
+            "Divine", "Majestic", "Eternal", "Opulent", "Celestial",
+            "Luminous", "Regal", "Precious", "Silken", "Enchanted",
+            "Prestige", "Royalty", "Brilliant", "Timeless", "Exquisite"
+        ];
+
+        const beautyWords = [
+            "Glow", "Elegance", "Radiance", "Lustre", "Bloom",
+            "Essence", "Harmony", "Bliss", "Grace", "Splendour"
+        ];
+
+        // Generate 200 demonstration products per category.
+        categorySettings.forEach(function (category, categoryIndex) {
+
+            for (let i = 0; i < 200; i++) {
+
+                products.push({
+                    name: "AURELLE " +
+                        luxuryWords[Math.floor(i / 10)] + " " +
+                        beautyWords[i % 10] + " " +
+                        category.type,
+
+                    category: category.name,
+
+                    price: 1499 + (i * 25) + (categoryIndex * 100)
+                });
+
+            }
+
+        });
+
+
+
+        const categoryImageTerms = {
+            "Luxury Skincare": "skincare serum moisturizer",
+            "Designer Makeup": "lipstick foundation makeup",
+            "Premium Haircare": "shampoo hair oil haircare",
+            "Luxury Perfumes": "perfume fragrance bottle",
+            "Bath & Body": "body lotion body butter",
+            "Beauty Tools": "makeup brushes beauty tools",
+            "Men's Grooming": "mens grooming skincare",
+            "AURELLE Collection": "luxury beauty cosmetics"
+        };
+
+        const usedImageUrls = new Set();
+
+        async function loadProductImages() {
+
+            for (const category of categorySettings) {
+
+                const categoryProducts = products.filter(
+                    product => product.category === category.name
+                );
+
+                const searchTerm = categoryImageTerms[category.name];
+
+                const response = await fetch(
+                    "https://commons.wikimedia.org/w/api.php?" +
+                    new URLSearchParams({
+                        action: "query",
+                        generator: "search",
+                        gsrsearch: searchTerm + " filetype:bitmap",
+                        gsrnamespace: "6",
+                        gsrlimit: "50",
+                        prop: "imageinfo",
+                        iiprop: "url",
+                        iiurlwidth: "600",
+                        format: "json",
+                        origin: "*"
+                    })
+                );
+
+                const data = await response.json();
+
+                const images = Object.values(data.query?.pages || {})
+                    .map(page => page.imageinfo?.[0]?.thumburl)
+                    .filter(url => url && !usedImageUrls.has(url));
+
+                categoryProducts.forEach((product, index) => {
+
+                    const imageUrl = images[index];
+
+                    if (imageUrl) {
+                        product.image = imageUrl;
+                        usedImageUrls.add(imageUrl);
+                    } else {
+                        product.image = "";
+                    }
+
+                });
+
+                console.log(category.name, images.length, "images found");
+            }
+            displayProducts();
+        }
+
+        let currentPage = 1;
+        const productsPerPage = 24;
+        let selectedCategory = "all";
+        let cartCount = 0;
+
+        function displayProducts() {
+
+            const productList = document.getElementById("product-list");
+
+            productList.innerHTML = "";
+
+            const searchInput =
+                document.getElementById("product-search");
+
+            const searchText =
+                searchInput.value.toLowerCase().trim();
+
+            const filteredProducts = products.filter(function (product) {
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    product.category === selectedCategory;
+
+                const matchesSearch =
+                    product.name.toLowerCase().includes(searchText) ||
+                    product.category.toLowerCase().includes(searchText);
+
+                return matchesCategory && matchesSearch;
+
+            });
+
+            const totalPages = Math.max(
+                1,
+                Math.ceil(filteredProducts.length / productsPerPage)
+            );
+
+            currentPage = Math.min(
+                Math.max(currentPage, 1),
+                totalPages
+            );
+
+            const startIndex =
+                (currentPage - 1) * productsPerPage;
+
+            const visibleProducts = filteredProducts.slice(
+                startIndex,
+                startIndex + productsPerPage
+            );
+
+            if (visibleProducts.length === 0) {
+
+                productList.innerHTML =
+                    '<p style="grid-column:1/-1;color:#c4b7a3;">No products found. Try another search.</p>';
+
+            }
+
+            visibleProducts.forEach(function (product) {
+
+                const card = document.createElement("div");
+
+                card.className = "product";
+
+                card.innerHTML = `
+    <h3>${product.name}</h3>
+
+                    <p>${product.category}</p>
+
+                    <p>₹${product.price.toLocaleString("en-IN")}</p>
+
+                    <button onclick="addToCart()">
+                        ADD TO BAG
+                    </button>
+                `;
+
+                productList.appendChild(card);
+
+            });
+
+            updatePagination(totalPages);
+
+        }
+
+        function updatePagination(totalPages) {
+
+            const pagination =
+                document.getElementById("pagination");
+
+            pagination.innerHTML = `
+                <button
+                    onclick="changePage(-1)"
+                    ${currentPage === 1 ? "disabled" : ""}
+                >
+                    PREVIOUS
+                </button>
+
+                <span style="margin:0 15px;">
+                    Page ${currentPage} of ${totalPages}
+                </span>
+
+                <button
+                    onclick="changePage(1)"
+                    ${currentPage === totalPages ? "disabled" : ""}
+                >
+                    NEXT
+                </button>
+            `;
+
+        }
+
+        function changePage(direction) {
+
+            currentPage += direction;
+
+            displayProducts();
+
+        }
+
+        function searchProducts() {
+
+            currentPage = 1;
+
+            displayProducts();
+
+        }
+
+
+        function filterProducts(category, button) {
+
+            selectedCategory = category;
+            currentPage = 1;
+
+            document.querySelectorAll(".category").forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            displayProducts();
+        }
+
+        function analyseSkin() {
+
+            const photo = document.getElementById("skinPhoto").files[0];
+            const result = document.getElementById("skinResult");
+
+            if (!photo) {
+                result.textContent = "Please upload your face photo first.";
+                return;
+            }
+
+            result.textContent =
+                "Your photo is ready. AURELLE AI skin analysis will be connected in the next step.";
+        }
+
+        function addToCart() {
+
+            cartCount++;
+
+            document.getElementById("cart-count").textContent = cartCount;
+
+            alert("Product added to your AURELLE shopping bag!");
+        }
+
+
+        console.log(
+            "AURELLE demonstration catalogue entries:",
+            products.length
+        );
+
+        displayProducts();
+    </script>
+
+</body>
+
+</html>
