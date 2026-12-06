@@ -737,19 +737,49 @@
             displayProducts();
         }
 
-        function analyseSkin() {
+       
+async function analyseSkin() {
+    const photo = document.getElementById("skinPhoto").files[0];
+    const result = document.getElementById("skinResult");
 
-            const photo = document.getElementById("skinPhoto").files[0];
-            const result = document.getElementById("skinResult");
+    if (!photo) {
+        result.textContent = "Please upload your face photo first.";
+        return;
+    }
 
-            if (!photo) {
-                result.textContent = "Please upload your face photo first.";
-                return;
-            }
+    result.textContent = "AURELLE AI is analysing your skin. Please wait...";
 
-            result.textContent =
-                "Your photo is ready. AURELLE AI skin analysis will be connected in the next step.";
+    try {
+        const reader = new FileReader();
+
+        const image = await new Promise((resolve, reject) => {
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(photo);
+        });
+
+        const response = await fetch("/api/analyse", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ image })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Analysis failed.");
         }
+
+        result.textContent = data.result;
+
+    } catch (error) {
+        console.error(error);
+        result.textContent = "Sorry! Skin analysis failed. Please try again.";
+    }
+}
+
 
         function addToCart() {
 
